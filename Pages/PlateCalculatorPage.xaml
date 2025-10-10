@@ -1,0 +1,27 @@
+<ContentPage
+    x:Class="WorkoutTracker.Pages.PlateCalculatorPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:WorkoutTracker.PageModels"
+    Title="Plate Calculator">
+
+    <ContentPage.BindingContext>
+        <models:PlateCalculatorPageModel />
+    </ContentPage.BindingContext>
+
+    <VerticalStackLayout Padding="20" Spacing="20">
+        <Label Text="Enter Target Weight (lbs)" FontSize="18" />
+        <Entry Keyboard="Numeric" Text="{Binding TargetWeight}" Placeholder="e.g. 135" />
+
+        <Button Text="Calculate Plates" Command="{Binding CalculatePlatesCommand}" />
+
+        <Label Text="Plate Breakdown:" FontAttributes="Bold" FontSize="18" />
+        <CollectionView ItemsSource="{Binding PlateBreakdown}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Label Text="{Binding .}" FontSize="16" />
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>

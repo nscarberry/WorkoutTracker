@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="WorkoutTracker.Pages.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Workout Dashboard">
+
+    <VerticalStackLayout Padding="20">
+        <Label Text="Today's Workout" FontSize="24" FontAttributes="Bold" />
+        <Entry x:Name="ExerciseEntry" Placeholder="Exercise name" />
+        <Entry x:Name="SetsEntry" Placeholder="Sets" Keyboard="Numeric" />
+        <Entry x:Name="RepsEntry" Placeholder="Reps" Keyboard="Numeric" />
+        <Button Text="Add Workout" Clicked="AddWorkout_Clicked" />
+        <CollectionView x:Name="WorkoutList" />
+    </VerticalStackLayout>
+</ContentPage>
+
